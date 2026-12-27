@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-19T16:44:02.290Z",
+  "generatedAt": "2026-12-27T14:44:43.271Z",
   "llms_fixed": [],
   "llms_pr_open": [],
   "compliant": [
@@ -95,13 +95,6 @@
     {
       "brand": "serviceathome",
       "domain": "serviceathome.fr",
-      "maxImagePreview": true,
-      "sameAs": false,
-      "note": "DÉTECTÉ, non auto-fixé (max-image-preview=fragile par stack ; sameAs=exige vraies URLs sociales)"
-    },
-    {
-      "brand": "lafropeen",
-      "domain": "lafropeen.com",
       "maxImagePreview": true,
       "sameAs": false,
       "note": "DÉTECTÉ, non auto-fixé (max-image-preview=fragile par stack ; sameAs=exige vraies URLs sociales)"
