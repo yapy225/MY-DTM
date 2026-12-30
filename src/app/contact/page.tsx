@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Phone, Mail, MapPin, Send, Loader2 } from "lucide-react";
 import { useFormToken } from "@/lib/use-form-token";
+import { trackLead } from "@/lib/tracking";
 
 const SERVICES = [
   "Création site web",
@@ -50,6 +51,8 @@ export default function ContactPage() {
 
       if (!res.ok) throw new Error("Erreur serveur");
       setSent(true);
+      // Conversion : remonte le Lead dans GA4 + Meta Pixel (si consentement).
+      trackLead({ service: data.service });
     } catch {
       setError("Une erreur est survenue. Réessayez ou contactez-nous sur WhatsApp.");
     } finally {

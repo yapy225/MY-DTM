@@ -5,13 +5,19 @@ import { useEffect, useState } from "react";
 // ID de mesure GA4 (public). Surchargable via NEXT_PUBLIC_GA_ID (Vercel) ;
 // à défaut, l'ID de la propriété « My DTM » sert de valeur par défaut.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-119H3GR7KD";
+// Pixel Meta UNIQUE du réseau (web). Surchargable via NEXT_PUBLIC_META_PIXEL_ID.
+// Cookie publicitaire → chargé seulement après consentement (cf. grant()).
+const META_PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "502775309263991";
 const STORAGE_KEY = "mydtm_consent"; // "granted" | "denied"
 
 declare global {
   interface Window {
     dataLayer?: unknown[];
     __gaLoaded?: boolean;
+    __fbqLoaded?: boolean;
     gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+    _fbq?: unknown;
   }
 }
 
@@ -31,6 +37,35 @@ function loadGA() {
   gtag("config", GA_ID, { anonymize_ip: true });
 }
 
+// Charge le Pixel Meta (fbevents) et initialise le suivi. Cookie publicitaire :
+// appelé uniquement depuis grant(), donc jamais avant consentement explicite.
+function loadMetaPixel() {
+  if (window.__fbqLoaded) return;
+  window.__fbqLoaded = true;
+  const n: ((...args: unknown[]) => void) & {
+    callMethod?: (...args: unknown[]) => void;
+    queue?: unknown[];
+    push?: unknown;
+    loaded?: boolean;
+    version?: string;
+  } = function (...args: unknown[]) {
+    if (n.callMethod) n.callMethod(...args);
+    else n.queue!.push(args);
+  };
+  if (!window.fbq) window.fbq = n;
+  if (!window._fbq) window._fbq = n;
+  n.push = n;
+  n.loaded = true;
+  n.version = "2.0";
+  n.queue = [];
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(s);
+  window.fbq("init", META_PIXEL_ID);
+  window.fbq("track", "PageView");
+}
+
 function grant() {
   gtag("consent", "update", {
     ad_storage: "granted",
@@ -39,6 +74,7 @@ function grant() {
     analytics_storage: "granted",
   });
   loadGA();
+  loadMetaPixel();
 }
 
 /**
@@ -102,7 +138,8 @@ export default function GoogleAnalytics() {
     >
       <p className="m-0 flex-1 basis-72 leading-relaxed">
         Nous utilisons des cookies de mesure d&apos;audience (Google Analytics)
-        pour améliorer le site. Vous pouvez accepter ou refuser.
+        et de mesure publicitaire (Meta Pixel) pour améliorer le site et nos
+        campagnes. Vous pouvez accepter ou refuser.
       </p>
       <div className="flex flex-shrink-0 gap-2.5">
         <button
