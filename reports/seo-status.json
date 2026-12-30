@@ -1,9 +1,32 @@
 {
   "contract_version": "seo_status@v1",
-  "last_run_at": "2026-11-19T15:31:33.574Z",
-  "events": [],
+  "last_run_at": "2026-12-30T13:58:26.441Z",
+  "events": [
+    {
+      "event_id": "seo:astrakan-paris:INDEXATION_STAGNANTE",
+      "event_type": "INDEXATION_STAGNANTE",
+      "severity": "P1",
+      "action_required": true,
+      "brand_id": "astrakan-paris",
+      "business_object_ref": "sc-domain:astrakan-paris.fr",
+      "occurrence_count": 5,
+      "novelty": "RECURRING",
+      "state": "CONFIRMED"
+    },
+    {
+      "event_id": "seo:la-plante:DESINDEXATION",
+      "event_type": "DESINDEXATION",
+      "severity": "P1",
+      "action_required": true,
+      "brand_id": "la-plante",
+      "business_object_ref": "sc-domain:la-plante.com",
+      "occurrence_count": 2,
+      "novelty": "RECURRING",
+      "state": "CONFIRMED"
+    }
+  ],
   "coverage": {
-    "gsc_properties": 24,
+    "gsc_properties": 26,
     "ga4_with_data": 12,
     "auto_remediated": 3
   }
