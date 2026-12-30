@@ -53,6 +53,8 @@ const PRICING = [
 ];
 
 const FAQ = [
+  { q: "Quel fournisseur WhatsApp Business API choisir en France ?", a: "Il faut distinguer deux choses : le fournisseur technique (le BSP ou l'API Cloud officielle de Meta, qui heberge l'acces) et l'integrateur (celui qui configure, connecte a vos outils et vous accompagne). My DTM est un integrateur independant base a Paris : on reste neutre sur le BSP, on choisit avec vous l'option la plus adaptee a votre volume et votre budget, puis on installe tout. Vous n'etes pas enferme chez un seul prestataire." },
+  { q: "Quel prestataire choisir pour integrer WhatsApp Business API ?", a: "Choisissez un prestataire qui (1) utilise l'API officielle de Meta (pas une solution non officielle risquant le bannissement), (2) connecte WhatsApp a vos outils reels (site, CRM, Facebook Leads) et pas juste un compte isole, (3) reste joignable apres l'installation. My DTM configure votre WhatsApp Business API en 48h, avec chatbot, templates approuves et webhooks, depuis Paris." },
   { q: "Quelle est la difference entre WhatsApp Business et WhatsApp Business API ?", a: "WhatsApp Business (gratuit) est une app pour petits commerces avec des fonctions limitees. WhatsApp Business API est la version professionnelle qui permet l'automatisation, les chatbots, les webhooks, le multi-agents et l'integration avec vos outils (CRM, site web, Facebook Leads). C'est cette version que nous configurons." },
   { q: "Combien coute WhatsApp Business API par mois ?", a: "Meta facture par conversation : environ 0.05€ par conversation initiee par l'entreprise et 0.03€ par conversation initiee par le client. Les 1000 premieres conversations par mois sont gratuites. Pour la plupart des PME, le cout mensuel est entre 10€ et 50€." },
   { q: "Combien de temps pour installer WhatsApp Business API ?", a: "Notre equipe configure tout en 48h : creation du compte, verification Meta, templates, webhooks et tests. Vous n'avez rien a faire techniquement." },
@@ -119,7 +121,7 @@ export default function WhatsAppBusinessPage() {
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
             <div>
               <h1 className="font-sans text-4xl font-extrabold text-white sm:text-5xl">
-                Integration & configuration WhatsApp Business API pour votre entreprise
+                Agence WhatsApp Business API : integration & configuration pour votre entreprise
               </h1>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/80">
                 98% de taux d&apos;ouverture. On configure votre chatbot, vos templates et vos automatisations en 48h.

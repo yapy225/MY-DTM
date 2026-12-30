@@ -391,7 +391,7 @@ export const POSTS_WHATSAPP_BUSINESS: Post[] = [
         "Accompagnement à la création et à la validation des templates.",
         "Aide en cas de dégradation de la note de qualité ou de restriction du numéro.",
       ]},
-      { type: "cta", text: "Vous voulez un partenaire WhatsApp Business transparent et réactif ?", href: "/services/whatsapp-business", label: "Voir notre offre WhatsApp Business API" },
+      { type: "cta", text: "Vous cherchez un prestataire fiable plutôt que de tout gérer seul ?", href: "/services/whatsapp-business", label: "Faire appel à une agence WhatsApp Business API" },
       { type: "h2", text: "RGPD et hébergement : où passent vos données" },
       { type: "p", text: "Vos conversations WhatsApp contiennent des données personnelles. La question à poser à tout fournisseur est simple : où sont hébergées et traitées ces données, et sous quel cadre juridique ? Un hébergement et un traitement dans l'Union européenne simplifient nettement votre conformité RGPD, tout comme la signature d'un accord de traitement des données (DPA) en bonne et due forme. Un fournisseur qui reste vague sur ces points est un signal d'alerte, quelle que soit l'attractivité de son prix." },
       { type: "ul", items: [
