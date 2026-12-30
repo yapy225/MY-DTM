@@ -21,6 +21,17 @@ const nextConfig: NextConfig = {
         destination: "https://dreamteamafrica.com/saison-culturelle-africaine/:path*",
         permanent: true,
       },
+      // Vestiges de l'ancien site WordPress (L'Afropéen) encore indexés par Google
+      // et qui renvoient aujourd'hui 404 : on les 301 vers leur équivalent topique
+      // pour récupérer l'équité SEO et ne plus perdre les visiteurs organiques.
+      // ORDRE IMPORTANT : règles explicites AVANT le filet de sécurité (premier match gagne).
+      { source: "/nous-contacter.html", destination: "/contact", permanent: true },
+      { source: "/referencement-google-gratuit.html", destination: "/services/seo", permanent: true },
+      { source: "/seo-camps.html", destination: "/services/seo", permanent: true },
+      { source: "/faire-un-don.html", destination: "/", permanent: true },
+      { source: "/category/:slug*", destination: "/blog", permanent: true },
+      // Filet de sécurité : toute autre page .html héritée du WordPress → accueil.
+      { source: "/:path(.*\\.html)", destination: "/", permanent: true },
     ];
   },
   async headers() {
@@ -32,11 +43,11 @@ const nextConfig: NextConfig = {
     // vecteurs les plus courants (clickjacking, injection de <base>, plugins).
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
+      "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com https://*.facebook.com",
       "font-src 'self'",
-      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.facebook.com https://connect.facebook.net",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
